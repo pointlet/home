@@ -1,0 +1,106 @@
+// Package pages contains full page templates.
+package pages
+
+import (
+	"github.com/example/hateoas-app/internal/middleware"
+	"github.com/example/hateoas-app/views/layout"
+)
+
+// Home renders the home page.
+templ Home() {
+	@layout.Base("Home", middleware.GetUser(ctx)) {
+		<div class="text-center py-12">
+			<h1 class="text-4xl font-bold text-gray-900 mb-4">
+				Welcome to HATEOAS App
+			</h1>
+			<p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+				A demonstration of Hypermedia as the Engine of Application State (HATEOAS)
+				principles using Go, HTMX, and templ.
+			</p>
+
+			<div class="flex justify-center space-x-4">
+				<a
+					href="/posts"
+					class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+				>
+					Browse Posts
+				</a>
+				if middleware.GetUser(ctx) == nil {
+					<a
+						href="/auth/github"
+						class="bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors"
+					>
+						Sign in to Create
+					</a>
+				} else {
+					<a
+						href="/posts/new"
+						class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors"
+					>
+						Create Post
+					</a>
+				}
+			</div>
+		</div>
+
+		<!-- Feature highlights -->
+		<div class="grid md:grid-cols-3 gap-8 mt-16">
+			<div class="bg-white p-6 rounded-lg shadow-sm border">
+				<div class="text-blue-600 mb-4">
+					<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+					</svg>
+				</div>
+				<h3 class="text-lg font-semibold mb-2">Hypermedia Links</h3>
+				<p class="text-gray-600">
+					Every resource includes discoverable links for navigation, actions, and relationships.
+				</p>
+			</div>
+
+			<div class="bg-white p-6 rounded-lg shadow-sm border">
+				<div class="text-green-600 mb-4">
+					<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+					</svg>
+				</div>
+				<h3 class="text-lg font-semibold mb-2">HTMX Interactions</h3>
+				<p class="text-gray-600">
+					Smooth, partial page updates without writing JavaScript. Server renders HTML.
+				</p>
+			</div>
+
+			<div class="bg-white p-6 rounded-lg shadow-sm border">
+				<div class="text-purple-600 mb-4">
+					<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+					</svg>
+				</div>
+				<h3 class="text-lg font-semibold mb-2">Type-Safe Templates</h3>
+				<p class="text-gray-600">
+					Built with templ for compile-time checked templates that prevent runtime errors.
+				</p>
+			</div>
+		</div>
+
+		<!-- API Info -->
+		<div class="mt-16 bg-gray-900 text-white p-8 rounded-lg">
+			<h2 class="text-2xl font-bold mb-4">HATEOAS API</h2>
+			<p class="text-gray-300 mb-4">
+				All resources return hypermedia responses. Navigate the API by following links.
+			</p>
+			<div class="bg-gray-800 p-4 rounded font-mono text-sm overflow-x-auto">
+				<pre>GET /posts
+
+{
+  "posts": [...],
+  "pagination": {"page": 1, "total_pages": 5},
+  "_links": {
+    "self": {"href": "/posts?page=1"},
+    "next": {"href": "/posts?page=2"},
+    "create": {"href": "/posts/new", "method": "GET"}
+  }
+}</pre>
+			</div>
+		</div>
+	}
+}

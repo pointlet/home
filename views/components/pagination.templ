@@ -1,0 +1,172 @@
+// Package components contains reusable UI components.
+package components
+
+import (
+	"fmt"
+	"github.com/example/hateoas-app/internal/services"
+)
+
+// Pagination renders pagination controls with HATEOAS links.
+templ Pagination(pagination services.Pagination, links services.CollectionLinks) {
+	<nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6 rounded-lg mt-6" aria-label="Pagination">
+		<div class="hidden sm:block">
+			<p class="text-sm text-gray-700">
+				Showing page
+				<span class="font-medium">{ fmt.Sprint(pagination.Page) }</span>
+				of
+				<span class="font-medium">{ fmt.Sprint(pagination.TotalPages) }</span>
+				({ fmt.Sprint(pagination.Total) } total posts)
+			</p>
+		</div>
+		<div class="flex flex-1 justify-between sm:justify-end space-x-2">
+			<!-- First page -->
+			<a
+				href={ templ.SafeURL(links.First.Href) }
+				class={ paginationLinkClass(pagination.Page == 1) }
+				hx-get={ links.First.Href }
+				hx-target="#posts-container"
+				hx-swap="innerHTML"
+				if pagination.Page == 1 {
+					aria-disabled="true"
+					tabindex="-1"
+				}
+			>
+				<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+					<path fill-rule="evenodd" d="M15.79 14.77a.75.75 0 01-1.06.02l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 111.04 1.08L11.832 10l3.938 3.71a.75.75 0 01.02 1.06zm-6 0a.75.75 0 01-1.06.02l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 111.04 1.08L5.832 10l3.938 3.71a.75.75 0 01.02 1.06z" clip-rule="evenodd"/>
+				</svg>
+			</a>
+
+			<!-- Previous page -->
+			if links.Prev != nil {
+				<a
+					href={ templ.SafeURL(links.Prev.Href) }
+					class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+					hx-get={ links.Prev.Href }
+					hx-target="#posts-container"
+					hx-swap="innerHTML"
+				>
+					Previous
+				</a>
+			} else {
+				<span class="relative inline-flex items-center rounded-md bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-400 ring-1 ring-inset ring-gray-300 cursor-not-allowed">
+					Previous
+				</span>
+			}
+
+			<!-- Page numbers (show current and neighbors) -->
+			for _, pageNum := range getPageNumbers(pagination.Page, pagination.TotalPages) {
+				if pageNum == -1 {
+					<span class="relative inline-flex items-center px-2 py-2 text-gray-500">...</span>
+				} else {
+					<a
+						href={ templ.SafeURL(fmt.Sprintf("/posts?page=%d&per_page=%d", pageNum, pagination.PerPage)) }
+						class={ pageNumberClass(pageNum == pagination.Page) }
+						hx-get={ fmt.Sprintf("/posts?page=%d&per_page=%d", pageNum, pagination.PerPage) }
+						hx-target="#posts-container"
+						hx-swap="innerHTML"
+					>
+						{ fmt.Sprint(pageNum) }
+					</a>
+				}
+			}
+
+			<!-- Next page -->
+			if links.Next != nil {
+				<a
+					href={ templ.SafeURL(links.Next.Href) }
+					class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+					hx-get={ links.Next.Href }
+					hx-target="#posts-container"
+					hx-swap="innerHTML"
+				>
+					Next
+				</a>
+			} else {
+				<span class="relative inline-flex items-center rounded-md bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-400 ring-1 ring-inset ring-gray-300 cursor-not-allowed">
+					Next
+				</span>
+			}
+
+			<!-- Last page -->
+			<a
+				href={ templ.SafeURL(links.Last.Href) }
+				class={ paginationLinkClass(pagination.Page == pagination.TotalPages) }
+				hx-get={ links.Last.Href }
+				hx-target="#posts-container"
+				hx-swap="innerHTML"
+				if pagination.Page == pagination.TotalPages {
+					aria-disabled="true"
+					tabindex="-1"
+				}
+			>
+				<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+					<path fill-rule="evenodd" d="M4.21 5.23a.75.75 0 011.06-.02l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.04-1.08L8.168 10 4.23 6.29a.75.75 0 01-.02-1.06zm6 0a.75.75 0 011.06-.02l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.04-1.08L14.168 10l-3.938-3.71a.75.75 0 01-.02-1.06z" clip-rule="evenodd"/>
+				</svg>
+			</a>
+		</div>
+	</nav>
+}
+
+// Helper functions
+
+func paginationLinkClass(disabled bool) string {
+	if disabled {
+		return "relative inline-flex items-center rounded-md bg-gray-100 px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 cursor-not-allowed"
+	}
+	return "relative inline-flex items-center rounded-md bg-white px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+}
+
+func pageNumberClass(isActive bool) string {
+	if isActive {
+		return "relative inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white"
+	}
+	return "relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+}
+
+// getPageNumbers returns page numbers to display, with -1 representing ellipsis.
+func getPageNumbers(current, total int) []int {
+	if total <= 7 {
+		pages := make([]int, total)
+		for i := range pages {
+			pages[i] = i + 1
+		}
+		return pages
+	}
+
+	// Always show first, last, current, and neighbors
+	pages := []int{}
+
+	// First page
+	pages = append(pages, 1)
+
+	// Add ellipsis if needed
+	if current > 3 {
+		pages = append(pages, -1)
+	}
+
+	// Pages around current
+	start := current - 1
+	end := current + 1
+	if start <= 1 {
+		start = 2
+	}
+	if end >= total {
+		end = total - 1
+	}
+
+	for i := start; i <= end; i++ {
+		pages = append(pages, i)
+	}
+
+	// Add ellipsis if needed
+	if current < total-2 {
+		pages = append(pages, -1)
+	}
+
+	// Last page (if not already added)
+	if pages[len(pages)-1] != total {
+		pages = append(pages, total)
+	}
+
+	return pages
+}

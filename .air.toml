@@ -1,0 +1,83 @@
+# Air configuration for hot reload
+# Documentation: https://github.com/air-verse/air
+
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  # Command to build the application
+  # First generate templ templates, then build Go binary
+  cmd = "templ generate && go build -o ./tmp/main ./cmd/web"
+
+  # Binary file to run
+  bin = "./tmp/main"
+
+  # Add any arguments when running the binary
+  args_bin = []
+
+  # Watch these file extensions for changes
+  include_ext = ["go", "templ", "html", "css"]
+
+  # Exclude these directories from watching
+  exclude_dir = ["tmp", "vendor", "node_modules", ".git", "data"]
+
+  # Exclude files matching these patterns
+  exclude_file = []
+
+  # Exclude specific regex patterns
+  exclude_regex = ["_test.go", "_templ.go"]
+
+  # Exclude unchanged files
+  exclude_unchanged = true
+
+  # Follow symlinks
+  follow_symlink = false
+
+  # Working directory (use root if empty)
+  full_bin = ""
+
+  # Delay before triggering rebuild (in milliseconds)
+  delay = 1000
+
+  # Stop running old binary before building new one
+  stop_on_error = true
+
+  # Send interrupt signal before killing process
+  send_interrupt = true
+
+  # Delay after sending interrupt (in milliseconds)
+  kill_delay = 500
+
+  # Log file path (optional)
+  log = "tmp/air.log"
+
+  # Rerun binary without rebuilding if binary already exists
+  rerun = false
+
+  # Delay before rerunning (in milliseconds)
+  rerun_delay = 500
+
+[log]
+  # Show log time
+  time = true
+
+  # Only show main log (skip watcher/build/runner logs)
+  main_only = false
+
+[color]
+  # Customize log colors
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  # Delete tmp directory on exit
+  clean_on_exit = true
+
+[screen]
+  # Clear screen on rebuild
+  clear_on_rebuild = true
+
+  # Keep scroll position
+  keep_scroll = true

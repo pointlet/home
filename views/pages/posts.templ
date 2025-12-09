@@ -1,0 +1,72 @@
+package pages
+
+import (
+	"github.com/example/hateoas-app/internal/middleware"
+	"github.com/example/hateoas-app/internal/services"
+	"github.com/example/hateoas-app/views/layout"
+	"github.com/example/hateoas-app/views/partials"
+)
+
+// PostsIndex renders the posts list page.
+templ PostsIndex(posts []services.Post, pagination services.Pagination, links services.CollectionLinks) {
+	@layout.Base("Posts", middleware.GetUser(ctx)) {
+		<div class="space-y-6">
+			<div class="flex justify-between items-center">
+				<h1 class="text-3xl font-bold text-gray-900">Posts</h1>
+				if links.Create != nil {
+					<a
+						href={ templ.SafeURL(links.Create.Href) }
+						class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+						hx-get={ links.Create.Href }
+						hx-target="#post-form-container"
+						hx-swap="innerHTML"
+					>
+						New Post
+					</a>
+				}
+			</div>
+
+			<!-- Form container for inline create form -->
+			<div id="post-form-container"></div>
+
+			<!-- Posts list with HTMX target -->
+			<div id="posts-container">
+				@partials.PostList(posts, pagination, links)
+			</div>
+		</div>
+	}
+}
+
+// PostShow renders a single post page.
+templ PostShow(post *services.Post) {
+	@layout.Base(post.Title, middleware.GetUser(ctx)) {
+		<div id="post-container">
+			@partials.PostDetail(post)
+		</div>
+	}
+}
+
+// PostNew renders the new post page.
+templ PostNew() {
+	@layout.Base("New Post", middleware.GetUser(ctx)) {
+		<div class="max-w-2xl mx-auto">
+			<h1 class="text-3xl font-bold text-gray-900 mb-6">Create New Post</h1>
+			@partials.PostForm(nil, nil)
+		</div>
+	}
+}
+
+// PostEdit renders the edit post page.
+templ PostEdit(post *services.Post) {
+	@layout.Base("Edit: "+post.Title, middleware.GetUser(ctx)) {
+		<div class="max-w-2xl mx-auto">
+			<h1 class="text-3xl font-bold text-gray-900 mb-6">Edit Post</h1>
+			<div id="edit-form-container">
+				@partials.PostFormEdit(post, &services.CreatePostInput{
+					Title:   post.Title,
+					Content: post.Content,
+				}, nil)
+			</div>
+		</div>
+	}
+}

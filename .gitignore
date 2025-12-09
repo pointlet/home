@@ -1,0 +1,51 @@
+# Binaries
+bin/
+tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go
+*.test
+*.out
+go.work
+
+# Database
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated files (keep in git for convenience, but can regenerate)
+# *_templ.go
+
+# Node modules (if using Tailwind)
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage.out
+coverage.html
