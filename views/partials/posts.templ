@@ -4,7 +4,7 @@ package partials
 import (
 	"fmt"
 	"strconv"
-	"github.com/example/hateoas-app/internal/middleware"
+
 	"github.com/example/hateoas-app/internal/services"
 	"github.com/example/hateoas-app/views/components"
 )
@@ -28,23 +28,24 @@ templ PostList(posts []services.Post, pagination services.Pagination, links serv
 			@components.Pagination(pagination, links)
 		}
 
-		<!-- HATEOAS Links info -->
+		<!-- HATEOAS Links info (for debugging/demo) -->
 		<div class="text-xs text-gray-400 mt-4">
 			<details>
 				<summary class="cursor-pointer hover:text-gray-600">View HATEOAS Links</summary>
-				<pre class="mt-2 bg-gray-100 p-3 rounded overflow-x-auto">
-Self: { links.Self.Href }
-First: { links.First.Href }
-Last: { links.Last.Href }
-if links.Prev != nil {
-Prev: { links.Prev.Href }
-}
-if links.Next != nil {
-Next: { links.Next.Href }
-}
-if links.Create != nil {
-Create: { links.Create.Href } [{ links.Create.Method }]
-}</pre>
+				<div class="mt-2 bg-gray-100 p-3 rounded overflow-x-auto text-left">
+					<p><strong>Self:</strong> { links.Self.Href }</p>
+					<p><strong>First:</strong> { links.First.Href }</p>
+					<p><strong>Last:</strong> { links.Last.Href }</p>
+					if links.Prev != nil {
+						<p><strong>Prev:</strong> { links.Prev.Href }</p>
+					}
+					if links.Next != nil {
+						<p><strong>Next:</strong> { links.Next.Href }</p>
+					}
+					if links.Create != nil {
+						<p><strong>Create:</strong> { links.Create.Href }</p>
+					}
+				</div>
 			</details>
 		</div>
 	</div>
@@ -80,7 +81,7 @@ templ PostCard(post *services.Post) {
 						title="Edit"
 					>
 						<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
 						</svg>
 					</a>
 					if post.Links.Delete != nil {
@@ -93,7 +94,7 @@ templ PostCard(post *services.Post) {
 							title="Delete"
 						>
 							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
 							</svg>
 						</button>
 					}
@@ -136,7 +137,7 @@ templ PostDetail(post *services.Post) {
 							title="Edit"
 						>
 							<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
 							</svg>
 						</a>
 						if post.Links.Delete != nil {
@@ -149,7 +150,7 @@ templ PostDetail(post *services.Post) {
 								title="Delete"
 							>
 								<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
 								</svg>
 							</button>
 						}
@@ -186,7 +187,7 @@ templ PostDetail(post *services.Post) {
 					hx-push-url="true"
 				>
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
 					</svg>
 					<span>Back to all posts</span>
 				</a>
@@ -194,14 +195,14 @@ templ PostDetail(post *services.Post) {
 				<details class="text-xs text-gray-400">
 					<summary class="cursor-pointer hover:text-gray-600">HATEOAS Links</summary>
 					<div class="mt-2 bg-gray-100 p-3 rounded text-left">
-						<p>Self: { post.Links.Self.Href }</p>
-						<p>Collection: { post.Links.Collection.Href }</p>
-						<p>Author: { post.Links.Author.Href }</p>
+						<p><strong>Self:</strong> { post.Links.Self.Href }</p>
+						<p><strong>Collection:</strong> { post.Links.Collection.Href }</p>
+						<p><strong>Author:</strong> { post.Links.Author.Href }</p>
 						if post.Links.Edit != nil {
-							<p>Edit: { post.Links.Edit.Href }</p>
+							<p><strong>Edit:</strong> { post.Links.Edit.Href }</p>
 						}
 						if post.Links.Delete != nil {
-							<p>Delete: { post.Links.Delete.Href } [{ post.Links.Delete.Method }]</p>
+							<p><strong>Delete:</strong> { post.Links.Delete.Href }</p>
 						}
 					</div>
 				</details>
@@ -261,13 +262,10 @@ templ PostForm(data *services.CreatePostInput, errors map[string]string) {
 			</button>
 			<button
 				type="submit"
-				class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+				class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center"
 			>
-				<span class="htmx-indicator">
-					<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-						<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-						<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-					</svg>
+				<span class="htmx-indicator mr-2">
+					@spinner()
 				</span>
 				Create Post
 			</button>
@@ -327,18 +325,23 @@ templ PostFormEdit(post *services.Post, data *services.CreatePostInput, errors m
 			</a>
 			<button
 				type="submit"
-				class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+				class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center"
 			>
-				<span class="htmx-indicator">
-					<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-						<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-						<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-					</svg>
+				<span class="htmx-indicator mr-2">
+					@spinner()
 				</span>
 				Update Post
 			</button>
 		</div>
 	</form>
+}
+
+// spinner renders a loading spinner for HTMX requests
+templ spinner() {
+	<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+		<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+		<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+	</svg>
 }
 
 // Helper functions
